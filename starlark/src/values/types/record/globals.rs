@@ -51,7 +51,7 @@ pub(crate) fn register_record(builder: &mut GlobalsBuilder) {
     /// Now `MyRecord` is defined, it's possible to do the following:
     ///
     /// * Create values of this type with `MyRecord(host="localhost", port=80)`. It is a runtime error if any arguments are missed, of the wrong type, or if any unexpected arguments are given.
-    /// * Get the type of the record suitable for a type annotation with `MyRecord.type`.
+    /// * Use `MyRecord` as a type annotation, for example in `def get_port(server: MyRecord) -> int:`.
     /// * Get the fields of the record. For example, `v = MyRecord(host="localhost", port=80)` will provide `v.host == "localhost"` and `v.port == 80`. Similarly, `dir(v) == ["host", "port"]`.
     ///
     /// It is also possible to specify default values for parameters using the `field` function.
