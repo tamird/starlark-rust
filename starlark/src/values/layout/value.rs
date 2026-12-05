@@ -674,6 +674,12 @@ impl<'v> Value<'v> {
         }
     }
 
+    /// Returns the source span of a Starlark `def` or `lambda` signature.
+    pub fn function_signature_span(self) -> Option<crate::codemap::FileSpanRef<'v>> {
+        let def = self.downcast_ref::<Def>()?;
+        Some(def.def_info.value.signature_span.file_span_ref())
+    }
+
     /// Invoke self with given arguments.
     /// Call this value as a function with given arguments.
     pub fn invoke(
